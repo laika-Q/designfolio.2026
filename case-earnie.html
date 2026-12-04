@@ -12,7 +12,7 @@
 <body>
 
   <header class="site-header">
-    <div class="brand mono"><img class="brand__mark" src="assets/logo-mark.svg" alt="" /><span>Kai Laiz</span></div>
+    <a class="brand mono" href="index.html" aria-label="Kai Laiz, home"><img class="brand__mark" src="assets/logo-mark.svg" alt="" /><span>Kai Laiz</span></a>
     <nav class="nav mono">
       <a href="index.html#work">Work</a>
       <a href="index.html#about">About</a>
@@ -65,7 +65,10 @@
     </aside>
 
     <div class="wa-case__visuals">
-      <img src="assets/earnie-cover.jpg" alt="EARNie logo over a blurred wave photograph" />
+      <div class="earnie-cover">
+        <video class="earnie-cover__media" src="assets/earnie-cover.mp4" poster="assets/earnie-cover-poster.jpg" autoplay loop muted playsinline aria-label="Montage of travel footage: ocean waves, city streets, and an off-road drive through the desert"></video>
+        <img class="earnie-cover__logo" src="assets/earnie-cover-logo.svg" width="288" height="76" alt="EARNie" />
+      </div>
       <img src="assets/earnie-gradients-app.jpg" alt="Gradient swatches alongside the EARNie app home screen and physical debit card" />
       <img src="assets/earnie-logo-studies.jpg" alt="Logo studies progressing from pencil sketches to digitized wordmark explorations" />
       <img src="assets/earnie-logo-variations.jpg" alt="The EARNie logotype shown on black, teal, and white backgrounds" />

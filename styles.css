@@ -838,6 +838,11 @@ img {
   width: 100%;
 }
 
+/* Inside a section the 8px gap is too tight around a pullquote. */
+.case-study__section > .case-study__pullquote {
+  margin: 40px 0;
+}
+
 .case-study__pullquote p {
   margin: 0;
   font-size: 18px;
@@ -904,6 +909,29 @@ img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* EARNie cover: animated footage under a 50% black overlay, logo centered on top */
+
+.earnie-cover {
+  position: relative;
+}
+
+.earnie-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.wa-case__visuals .earnie-cover__logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: auto;
+  max-width: 60%;
+  transform: translate(-50%, -50%);
 }
 
 /* EARNie case study: wider panel for denser copy */
