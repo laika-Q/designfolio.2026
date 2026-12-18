@@ -40,6 +40,27 @@
     lastY = e.clientY;
   });
 
+  // Touch: swiping across the hero flips through the gallery the same way.
+  hitArea.addEventListener('touchmove', function (e) {
+    var t = e.touches[0];
+    if (!t) return;
+    if (lastX !== null) {
+      travel += Math.hypot(t.clientX - lastX, t.clientY - lastY);
+      if (travel >= MOVE_THRESHOLD) {
+        travel = 0;
+        showNextFrame();
+      }
+    }
+    lastX = t.clientX;
+    lastY = t.clientY;
+  }, { passive: true });
+
+  hitArea.addEventListener('touchend', function () {
+    lastX = null;
+    lastY = null;
+    travel = 0;
+  });
+
   hitArea.addEventListener('mouseleave', function () {
     lastX = null;
     lastY = null;

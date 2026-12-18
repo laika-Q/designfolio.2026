@@ -949,3 +949,256 @@ img {
 .wa-case--wide .wa-case__meta {
   gap: 16px;
 }
+
+/* ==========================================================================
+   Responsive
+   Tablet (≤1023px): tighten gaps and stack the split case-study layouts.
+   Mobile (≤767px): 24px gutters, single column, scaled-down type and logos.
+   ========================================================================== */
+
+/* Fixed-width mockups never exceed their frame. */
+.case__mockup--tinkoff,
+.case__mockup--wideawake {
+  max-width: 86%;
+}
+
+@media (max-width: 1199px) {
+  .wa-case--wide .wa-case__panel {
+    flex-basis: 42%;
+    width: 42%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .logos__grid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 32px;
+    row-gap: 64px;
+  }
+
+  .logos__grid .logo {
+    zoom: 0.8;
+  }
+
+  .case-study {
+    gap: 48px;
+  }
+
+  /* Split layouts stack: copy first, visuals below. */
+  .wa-case,
+  .wa-case--wide {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  /* The panel's children join the page column directly. A sticky element only sticks
+     within its parent, so this lets Back stay pinned past the panel, down the visuals. */
+  .wa-case__panel,
+  .wa-case--wide .wa-case__panel {
+    display: contents;
+  }
+
+  .wa-case__panel > :not(.case-study__back) {
+    max-width: 640px;
+  }
+
+  .wa-case .case-study__back {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    margin: -12px 0;
+    padding: 12px 0;
+    background: var(--bg);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Header */
+  .site-header {
+    padding: 20px 24px 0;
+    gap: 16px;
+  }
+
+  .brand {
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .brand__mark {
+    height: 24px;
+  }
+
+  .nav {
+    gap: 20px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 32px 24px 48px;
+    gap: 32px;
+  }
+
+  .hero__visual,
+  .hero__visual.is-scrubbing {
+    height: 44svh;
+    max-height: 420px;
+    max-width: 100%;
+  }
+
+  .hero__gallery {
+    max-width: calc(100vw - 48px);
+  }
+
+  .hero__tagline {
+    max-width: 320px;
+    margin: 0;
+  }
+
+  /* Work: cards stack in normal flow at a square ratio instead of pinned full-screen panels. */
+  .cases {
+    padding: 0 24px;
+  }
+
+  .case {
+    position: relative;
+    height: auto;
+    padding: 0 0 56px;
+  }
+
+  .case__heading {
+    gap: 16px;
+  }
+
+  .case__heading span:last-child {
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .case__frame {
+    flex: none;
+    aspect-ratio: 1 / 1;
+  }
+
+  .case__mockup--sfc,
+  .case__mockup--earnie,
+  .case__mockup--vitale {
+    width: 50%;
+  }
+
+  /* Logos */
+  .logos {
+    padding: 64px 24px;
+  }
+
+  .logos__grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 24px;
+    row-gap: 48px;
+  }
+
+  .logos__grid .logo {
+    zoom: 0.6;
+  }
+
+  /* About */
+  .about {
+    flex-direction: column;
+    gap: 32px;
+    padding: 56px 24px 96px;
+  }
+
+  .about__title,
+  .about__body {
+    flex: none;
+  }
+
+  /* Footer */
+  .site-footer {
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    padding: 0 24px 40px;
+  }
+
+  .footer__nav {
+    flex: none;
+    gap: 24px;
+  }
+
+  /* Case study (Higala, SFC) */
+  .case-study {
+    flex-direction: column;
+    gap: 0;
+    padding: 0 24px 32px;
+  }
+
+  .case-study__rail {
+    top: 0;
+    z-index: 10;
+    align-self: stretch;
+    width: auto;
+    margin-top: 12px;
+    padding: 12px 0;
+    background: var(--bg);
+  }
+
+  .case-study__content {
+    padding-top: 12px;
+    gap: 64px;
+  }
+
+  .case-study__header {
+    gap: 24px;
+  }
+
+  .case-study__title {
+    font-size: 30px;
+  }
+
+  .case-study__heading {
+    font-size: 26px;
+  }
+
+  .case-study__meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+
+  .case-study__hero--phone {
+    padding: 40px 0;
+  }
+
+  .case-study__hero--phone img {
+    max-width: 70%;
+  }
+
+  .case-study__bento-card {
+    border-radius: 10px;
+  }
+
+  .case-study__pullquote {
+    border-left-width: 4px;
+    padding-left: 16px;
+  }
+
+  .case-study__pullquote p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .case-study__section > .case-study__pullquote {
+    margin: 24px 0;
+  }
+
+  /* Split case study (Wide Awake, EARNie) */
+  .wa-case,
+  .wa-case--wide {
+    gap: 32px;
+    padding: 24px;
+  }
+
+  .wa-case__visuals {
+    gap: 16px;
+  }
+}
